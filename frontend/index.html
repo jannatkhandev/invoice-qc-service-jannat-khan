@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Invoice QC Console</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Invoice QC Console</h1>
+        <p class="muted">
+          Upload PDFs or paste JSON to validate invoices (local demo).
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Upload PDF(s)</h2>
+        <input id="pdfFiles" type="file" accept="application/pdf" multiple />
+        <button id="uploadBtn">Upload & Validate</button>
+        <button id="downloadJsonBtn" class="secondary" style="margin-left: 8px">
+          Download JSON
+        </button>
+        <button
+          id="clearSelectionBtn"
+          class="secondary"
+          style="margin-left: 8px"
+        >
+          Clear selection
+        </button>
+        <div id="selectedFilesList" class="muted" style="margin-top: 8px">
+          No files selected
+        </div>
+        <div id="uploadStatus" class="muted" style="margin-top: 6px"></div>
+      </section>
+
+      <section class="card">
+        <h2>Paste JSON</h2>
+        <textarea
+          id="jsonPayload"
+          rows="6"
+          placeholder='[ { "invoice_number": "INV-1", ... } ]'
+        ></textarea>
+        <div class="row">
+          <button id="validateJsonBtn">Validate JSON</button>
+          <button id="clearPayloadBtn">Clear</button>
+        </div>
+        <div id="jsonStatus" class="muted"></div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2>Invoices</h2>
+          <div>
+            <label
+              ><input id="showInvalidOnly" type="checkbox" /> Show invalid
+              only</label
+            >
+            <button id="refreshBtn">Refresh from last result</button>
+          </div>
+        </div>
+
+        <div id="summary" class="summary muted"></div>
+
+        <table id="invoicesTable" class="invoices">
+          <thead>
+            <tr>
+              <th>Invoice ID</th>
+              <th>Number</th>
+              <th>Date</th>
+              <th>Seller</th>
+              <th>Buyer</th>
+              <th>Net</th>
+              <th>Tax</th>
+              <th>Gross</th>
+              <th>Status</th>
+              <th>Errors</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div id="details" class="card hidden"></div>
+      </section>
+
+      <footer class="muted">
+        Local demo — configured to call <code>http://127.0.0.1:8000</code>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>

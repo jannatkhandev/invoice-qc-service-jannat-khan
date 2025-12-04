@@ -1,0 +1,8 @@
+__pycache__
+.venv
+*.pyc
+sample_pdfs
+extracted.json
+report.json
+.env
+.git
